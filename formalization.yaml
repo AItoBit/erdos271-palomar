@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 271: An explicit upper bound for two-seed Stanley sequences"
+  description: >-
+    The kth term of the greedy progression-free sequence starting with 0 and n, for n positive,
+    is at most n + (k-1)(k+2)/2. The theorem covers every natural k and every sequence satisfying
+    the greedy specification. It formalizes a known refinement of Moy's counting argument.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B25"]
+sources:
+  - title: "Erdős Problems, Problem 271 discussion"
+    type: "web post"
+    id: "https://www.erdosproblems.com/forum/thread/271"
+    relationship: "formalizes"
+    note: "The explicit refinement is credited to van Doorn and Sothanaphan."
+  - title: "On the growth of the counting function of Stanley sequences"
+    type: "preprint"
+    id: "https://arxiv.org/abs/1101.0022v3"
+    relationship: "adapts"
+    note: "Richard A. Moy's counting method underlies the refinement."
+status:
+  scope: "The explicit upper bound only, not the conjectured growth dichotomy."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT", "Codex"]
+      framework: "ChatGPT"
+      tool_setup: "The contributor supplied the initial proof; Codex assisted adaptation and ChatGPT extracted the standalone package."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+        prompting_notes: "Preserve the exact Formal Conjectures statement and specification."
+  spend_usd: "not tracked"
+fidelity:
+  divergences: "The five fields and real-valued inequality retain the exact upstream types. No claims are made about the unresolved growth rate."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The standalone package has not been submitted to Palomar."
+alignment:
+  namespace: "Erdos271"
+  statements:
+    - source: "Erdős Problem 271, explicit upper bound discussed by van Doorn and Sothanaphan"
+      lean: "Erdos271.erdos_271.variants.explicit_bound"
+      module: "Solution"
+      status: "proved"
+      note: "All natural indices, including zero; seed n is positive."
+acknowledgements: "Richard A. Moy, van Doorn, Sothanaphan, Lean, Mathlib and the Formal Conjectures Authors."
